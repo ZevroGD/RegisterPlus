@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Every popup (messages, menus, results, rename...) slides down in and up out. -->
+    <style name="Animation.DigiReg.Dialog" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_slide_down_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_slide_up_out</item>
+    </style>
+
+    <!-- Moving between screens: the new one slides in a little from the right and fades in, the old
+         one drifts left and fades out; going back is the same the other way round. -->
+    <style name="Animation.DigiReg.Screen" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_close_exit</item>
+    </style>
+
+    <!-- Full-screen transparent window for FlyInDialog: the card animates itself. -->
+    <style name="DigiReg.FlyDialog" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="ThemeOverlay.DigiReg.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:windowAnimationStyle">@style/Animation.DigiReg.Dialog</item>
+    </style>
+</resources>

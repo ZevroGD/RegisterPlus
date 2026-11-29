@@ -1,0 +1,8 @@
+# Build output and local files
+build/
+.gradle/
+local.properties
+.idea/
+*.iml
+captures/
+*.apk

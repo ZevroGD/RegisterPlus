@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one small bounce every pop-up settles with: it passes its spot by about 3% of the
+     distance it travelled and comes back. Keep the tension in sync with FlyInDialog. -->
+<overshootInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tension="0.9" />

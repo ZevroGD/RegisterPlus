@@ -48,9 +48,12 @@ one is old, one of the settings above is usually the reason.
 - **History**: the past month of homework, marks and teacher notes.
 - **Marks**: chart and per-subject averages; tap a subject for its exact marks. Tap the chart to open
   it full screen and drag along it to see each day's marks.
-- **Timetable**: week view with lesson details.
+- **Overall average**: a card under the chart on the Marks screen shows the average over all subjects.
+- **Edit marks**: the "Edit marks" button at the bottom of the Marks screen opens a copy of the Marks screen where the marks can be edited. Every subject has two buttons at the top when opened: "Add mark" (it asks for the mark and the weight in %) and "Target average" (set the average you want, with a slider or by typing, and it shows the mark you need, which can be added with one tap). Each mark can be opened to change its mark or weight, or removed, and the averages update at once, counting up or down. Nothing is sent to the school or saved; closing the screen brings back the real marks.
+- **Timetable**: week view with lesson details. A weekday without lessons shows an umbrella and "Free", with the holiday or school break underneath when one is known. South Tyrol's public holidays are worked out for any year; the school breaks are listed per school year in `SchoolCalendar.kt` (2026/27 is in; add the next year from the province's Schulkalender).
 - **Notifications**: new homework, new marks, new messages and changed timetable hours (with before and after). Each kind
   can be switched off in Settings.
+- **Extras**, each with its own switch in Settings: an evening reminder (what is due tomorrow, exams first), quiet hours for the background checks, colouring homework by the time left, and a back-to-top button on the lists.
 - **Themes**: several colour palettes, a Custom theme (pick any two colours on a colour wheel or with a hex code), AMOLED black, and
   your own names and colours for subjects.
 
@@ -96,25 +99,23 @@ Open **Settings → Developer menu**:
 
 Builds run on [GitHub Actions](https://github.com/ZevroGD/RegisterPlus/actions), no Android Studio is needed.
 
-1. Replace [DigiRegNotify.zip](https://github.com/ZevroGD/RegisterPlus/blob/main/DigiRegNotify.zip) in the repository with the new zip and commit it to `main`.
-   Only the zip starts a build; editing the README or the workflow does not.
+1. Change the code in this repository and commit it to `main`. Any change to the app starts a
+   build; editing only the README or the workflow file does not.
 2. The [Build APK workflow](https://github.com/ZevroGD/RegisterPlus/actions/workflows/build.yml) builds the app. The APK is attached to the run under **Actions**.
-3. To publish a **release** from that same run, put `[release]` in the commit message when you
-   upload the zip (for example `1.3 [release]`). It creates a release `v<version>` with the APK
-   and the text of `RELEASE_NOTES.md` (which is inside the zip). Without `[release]` you get a
-   plain build only.
+3. To publish a **release** from that same run, put `[release]` in the commit message (for
+   example `1.7 [release]`). It creates a release `v<version>` with the APK and the text of
+   `RELEASE_NOTES.md`. Without `[release]` you get a plain build only.
    (Alternative: **Actions → Build APK → Run workflow** with **Publish as a GitHub release**
    ticked. That starts a second build, so it uses up another build number.)
 
-**Version numbers**: set in `gradle.properties` inside the zip.
+**Version numbers**: set in `gradle.properties`.
 
-- `appVersionBase` is the first two numbers (`1.3`).
+- `appVersionBase` is the first two numbers (`1.7`).
 - The last number is the GitHub run number minus `appBuildOffset`, so a new series starts at
   `x.y.0`. When you change `appVersionBase`, set `appBuildOffset` to the run number the next
   build will get (the last run's `#N`, plus one).
 
-The workflow file in the repository ([.github/workflows/build.yml](https://github.com/ZevroGD/RegisterPlus/blob/main/.github/workflows/build.yml)) is the one GitHub runs; the copy
-inside the zip is only a reference.
+The workflow file ([.github/workflows/build.yml](https://github.com/ZevroGD/RegisterPlus/blob/main/.github/workflows/build.yml)) is the one GitHub runs.
 
 ## Notes and limits
 

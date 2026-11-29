@@ -3,13 +3,14 @@ name: Build APK
 on:
   push:
     branches: [ main ]
-    # Only uploading the zip starts a build; editing the README or this file does not.
-    paths:
-      - 'DigiRegNotify.zip'
+    # Editing only the README or this file does not start a build; any change to the app does.
+    paths-ignore:
+      - 'README.md'
+      - '.github/**'
   workflow_dispatch:
     inputs:
       release:
-        description: 'Publish as a GitHub release (uses RELEASE_NOTES.md from the zip)'
+        description: 'Publish as a GitHub release (uses RELEASE_NOTES.md)'
         type: boolean
         default: false
 
@@ -23,12 +24,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Unzip project
-        run: |
-          unzip -o DigiRegNotify.zip -d extracted
-          # Move the extracted project's contents up so gradle finds them at the repo root
-          cp -r extracted/DigiRegNotify/. .
 
       - name: Read version
         id: ver
@@ -63,8 +58,8 @@ jobs:
           path: RegisterPlus-${{ steps.ver.outputs.version }}.apk
 
       - name: Publish release
-        # Release when started by hand with the box ticked, or when the commit message that
-        # uploaded the zip contains [release].
+        # Release when started by hand with the box ticked, or when the commit message
+        # contains [release].
         if: ${{ inputs.release || contains(github.event.head_commit.message, '[release]') }}
         uses: softprops/action-gh-release@v2
         with:

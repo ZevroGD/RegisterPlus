@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slides down from above and settles with the small bounce (see bounce_small). -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shareInterpolator="false">
+    <translate
+        android:fromYDelta="-30%p"
+        android:toYDelta="0"
+        android:interpolator="@anim/bounce_small"
+        android:duration="380" />
+    <alpha
+        android:fromAlpha="0"
+        android:toAlpha="1"
+        android:interpolator="@android:interpolator/decelerate_quad"
+        android:duration="220" />
+</set>

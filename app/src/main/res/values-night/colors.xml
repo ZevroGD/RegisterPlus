@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#7C9CCF</color>
+    <color name="ink_dark">#5A7CB0</color>
+    <color name="on_ink">#171310</color>
+
+    <color name="amber">#E0A24F</color>
+    <color name="amber_dark">#C98A3E</color>
+    <color name="on_amber">#241A0B</color>
+
+    <color name="forest">#7AAF80</color>
+    <color name="brick">#D77A7A</color>
+
+    <color name="paper">#1C1B19</color>
+    <color name="paper_card">#26241F</color>
+    <color name="ink_text">#E8E5DE</color>
+    <color name="ink_text_muted">#AAA69D</color>
+    <color name="hairline">#37342D</color>
+
+    <!-- Alternate accent palettes — lightened/desaturated for dark backgrounds -->
+    <color name="harbor_primary">#6FC2CB</color>
+    <color name="harbor_secondary">#F0955C</color>
+
+    <color name="moss_primary">#8FBF9B</color>
+    <color name="moss_secondary">#E0A24F</color>
+
+    <color name="plum_primary">#C98FBB</color>
+    <color name="plum_secondary">#E8A868</color>
+
+    <color name="ember_primary">#E08653</color>
+    <color name="ember_secondary">#6FB4D6</color>
+
+    <color name="crimson_primary">#D48888</color>
+    <color name="crimson_secondary">#8FB3D4</color>
+
+    <color name="indigo_primary">#9FA3D4</color>
+    <color name="indigo_secondary">#8FD4A0</color>
+
+    <color name="rose_primary">#D491AD</color>
+    <color name="rose_secondary">#94B3D4</color>
+
+    <color name="lagoon_primary">#6FC2AC</color>
+    <color name="lagoon_secondary">#88A8D4</color>
+
+    <color name="violet_primary">#B094D4</color>
+    <color name="violet_secondary">#8FD4BC</color>
+    <color name="pressed_overlay">#1FFFFFFF</color>
+</resources>

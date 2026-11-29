@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Downloaded attachments live here (cache, so Android may clear them) and are handed to
+         the viewer app through the FileProvider. -->
+    <cache-path name="attachments" path="attachments/" />
+    <cache-path name="updates" path="updates/" />
+</paths>

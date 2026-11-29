@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="8dp">
+
+    <!-- "Cancelled" and/or "Substitute lesson"; hidden when the lesson is normal. -->
+    <TextView
+        android:id="@+id/lessonDetailStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:fontFamily="sans-serif-medium"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <!-- One row per fact: Time, Room, Teacher, Homework & tests. -->
+    <LinearLayout
+        android:id="@+id/lessonDetailRows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+</LinearLayout>
