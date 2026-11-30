@@ -97,7 +97,7 @@ class TimetablePagerAdapter(
         val stored = (state as? WeekState.Loaded)?.note?.takeIf { it.isNotEmpty() }
         holder.note.text = stored
         holder.note.visibility = if (stored != null) View.VISIBLE else View.GONE
-        val dim = if (stored != null) 0.55f else 1f
+        val dim = if (stored != null) OfflineCache.STORED_ALPHA else 1f
         holder.header.alpha = dim
         holder.body.alpha = dim
 

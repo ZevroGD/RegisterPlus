@@ -113,7 +113,7 @@ class MessagesActivity : BaseActivity() {
         val greyed = !storedNote.isNullOrEmpty()
         banner.text = storedNote
         banner.visibility = if (greyed) TextView.VISIBLE else TextView.GONE
-        swipeRefresh.animate().alpha(if (greyed) 0.55f else 1f).setDuration(200).start()
+        swipeRefresh.animate().alpha(if (greyed) OfflineCache.STORED_ALPHA else 1f).setDuration(200).start()
 
         adapter.updateMessages(messages)
         emptyText.visibility = if (messages.isEmpty()) TextView.VISIBLE else TextView.GONE

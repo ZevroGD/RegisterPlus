@@ -13,6 +13,9 @@ import java.util.Locale
  * sign-out. A file's modified time is when it was saved.
  */
 object OfflineCache {
+    /** How bright a stored copy (offline, or the school unreachable) is shown: dimmed, but readable. */
+    const val STORED_ALPHA = 0.75f
+
 
     private const val DIR = "offline"
     private const val MAX_WEEKS = 16 // timetable weeks kept; the oldest go first

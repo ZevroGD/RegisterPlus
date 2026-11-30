@@ -414,7 +414,7 @@ class HomeworkActivity : BaseActivity() {
                         else -> ErrorText.reason(null)
                     }
                     statusBanner.text = OfflineCache.note(saved.savedAt, reason)
-                    homeworkList.animate().alpha(0.55f).setDuration(200).start() // stored data looks greyed out
+                    homeworkList.animate().alpha(OfflineCache.STORED_ALPHA).setDuration(200).start() // stored data looks greyed out
                     statusBanner.visibility = TextView.VISIBLE
                     emptyText.visibility = TextView.GONE
                     allHomeworkItems = savedItems

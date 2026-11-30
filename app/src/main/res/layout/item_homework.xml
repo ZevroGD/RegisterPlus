@@ -17,6 +17,8 @@
             android:id="@+id/itemCheckbox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:minHeight="48dp"
             android:layout_marginEnd="6dp"
             app:buttonTint="?attr/colorSecondary" />
 
@@ -26,75 +28,85 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
+            <!-- The checkbox is 48dp tall; this box is too, and keeps the first lines centred in it.
+                 The panels below are outside it, so opening one does not move the title. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:minHeight="48dp"
+                android:orientation="vertical"
                 android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/itemSubjectBadge"
-                    android:textIsSelectable="true"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/pill_subject_badge"
-                    android:paddingHorizontal="6dp"
-                    android:paddingVertical="1dp"
-                    android:textColor="?attr/colorOnSecondary"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/itemSubjectBadge"
+                        android:textIsSelectable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/pill_subject_badge"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="1dp"
+                        android:textColor="?attr/colorOnSecondary"
+                        android:fontFamily="sans-serif-medium"
+                        android:textSize="11sp"
+                        android:layout_marginEnd="6dp" />
+
+                    <TextView
+                        android:id="@+id/itemCategory"
+                        android:textIsSelectable="true"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="?attr/colorSecondary"
+                        android:fontFamily="monospace"
+                        android:textSize="11sp" />
+
+                    <!-- Only shown when the homework has an attachment or description. -->
+                    <TextView
+                        android:id="@+id/itemAttachButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="Attachments"
+                        android:paddingHorizontal="6dp"
+                        android:textColor="?attr/colorSecondary"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                    <!-- Only shown when the homework was edited; opens its edit history. -->
+                    <TextView
+                        android:id="@+id/itemInfoButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="Edit history"
+                        android:paddingHorizontal="6dp"
+                        android:text="ⓘ"
+                        android:textColor="?attr/colorSecondary"
+                        android:textSize="16sp"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/itemSubject"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textIsSelectable="true"
+                    android:textColor="?attr/colorOnSurface"
                     android:fontFamily="sans-serif-medium"
-                    android:textSize="11sp"
-                    android:layout_marginEnd="6dp" />
-
-                <TextView
-                    android:id="@+id/itemCategory"
-                    android:textIsSelectable="true"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textColor="?attr/colorSecondary"
-                    android:fontFamily="monospace"
-                    android:textSize="11sp" />
-
-                <!-- Only shown when the homework has an attachment or description. -->
-                <TextView
-                    android:id="@+id/itemAttachButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="Attachments"
-                    android:paddingHorizontal="6dp"
-                    android:textColor="?attr/colorSecondary"
-                    android:textSize="14sp"
-                    android:visibility="gone" />
-
-                <!-- Only shown when the homework was edited; opens its edit history. -->
-                <TextView
-                    android:id="@+id/itemInfoButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="Edit history"
-                    android:paddingHorizontal="6dp"
-                    android:text="ⓘ"
-                    android:textColor="?attr/colorSecondary"
                     android:textSize="16sp"
-                    android:visibility="gone" />
-
+                    android:layout_marginTop="2dp" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/itemSubject"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textIsSelectable="true"
-                android:textColor="?attr/colorOnSurface"
-                android:fontFamily="sans-serif-medium"
-                android:textSize="16sp"
-                android:layout_marginTop="2dp" />
 
             <LinearLayout
                 android:id="@+id/itemAttachPanel"
