@@ -79,7 +79,7 @@ class DeveloperActivity : BaseActivity() {
             }
         }
         findViewById<MaterialButton>(R.id.devClearItemHistory).setOnClickListener {
-            confirm("Clear edit and delete history?", "Removes the ⓘ markers on the Homework screen.") {
+            confirm("Clear edit and delete history?", "Removes the info markers on the Homework screen.") {
                 ItemHistory.clear(this)
                 DevLog.i("Dev", "item history cleared")
                 refresh()

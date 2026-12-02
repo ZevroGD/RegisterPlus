@@ -20,7 +20,7 @@
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:background="@drawable/pressable_round"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:src="@drawable/ic_close"
             app:tint="?attr/colorOnBackground"
             android:contentDescription="Back" />
 
@@ -187,7 +187,8 @@
                                 android:id="@+id/allSubjectsDropdownChevron"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="▾"
+                                android:drawableStart="@drawable/ic_expand_more"
+                                android:drawableTint="?attr/colorOnSurface"
                                 android:textColor="?attr/colorOnSurface"
                                 android:textSize="16sp" />
 
@@ -240,7 +241,8 @@
                                 android:id="@+id/subjectsDropdownChevron"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="▾"
+                                android:drawableStart="@drawable/ic_expand_more"
+                                android:drawableTint="?attr/colorOnSurface"
                                 android:textColor="?attr/colorOnSurface"
                                 android:textSize="16sp" />
 

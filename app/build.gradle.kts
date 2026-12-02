@@ -4,10 +4,11 @@ plugins {
 }
 
 // CI passes -PciBuildNumber=<n> (GitHub Actions' run_number); local builds fall back to 1.
-// This is what actually fixes both problems at once: a real, incrementing version so Android
-// knows build N+1 supersedes build N, AND a fixed debug.keystore below so every build is
-// signed by the same key — Android refuses an update when the signer changes, which is
-// exactly why you had to uninstall between builds before.
+// A real, incrementing version lets Android know build N+1 supersedes build N. Android also
+// refuses an update when the signing key changes, so every release must be signed by the SAME
+// private key: it lives in GitHub's secrets (see the README) and must never be lost.
+// Debug builds (local, or CI without the secrets) use the checked-in debug.keystore and are
+// for testing only.
 val ciBuildNumber = (project.findProperty("ciBuildNumber") as String?)?.toIntOrNull() ?: 1
 // Major.minor comes from gradle.properties so the workflow can read the same value.
 val appVersionBase = (project.findProperty("appVersionBase") as String?) ?: "1.0"
@@ -36,6 +37,17 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // The release key: the workflow puts the keystore file and its passwords in the
+        // environment (from GitHub's secrets). Nothing secret is in this repository.
+        create("release") {
+            val keystore = System.getenv("KEYSTORE_FILE")
+            if (keystore != null) {
+                storeFile = file(keystore)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -45,7 +57,12 @@ android {
             isDebuggable = false
         }
         release {
-            isMinifyEnabled = false
+            // Shrinks the code and the resources: a smaller, faster app. Names are NOT scrambled
+            // (see proguard-rules.pro), so the crash reports in the Developer menu stay readable.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

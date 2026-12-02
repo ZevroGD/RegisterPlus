@@ -243,7 +243,7 @@ class HomeworkAdapter(
                 } else {
                     val id = "deleted:${row.label}"
                     h.info.visibility = View.VISIBLE
-                    h.info.text = "ⓘ ${row.deleted.size} deleted"
+                    h.info.text = "${row.deleted.size} deleted"
                     h.panel.removeAllViews()
                     for (d in row.deleted.sortedBy { it.ts }) {
                         val subject = d.label.takeIf { it.isNotBlank() }
@@ -359,7 +359,7 @@ class HomeworkAdapter(
                 } else {
                     val id = "attach:${item.type}:${item.id}"
                     h.attachButton.visibility = View.VISIBLE
-                    h.attachButton.text = if (item.submissions.size > 1) "📎 ${item.submissions.size}" else "📎"
+                    h.attachButton.text = if (item.submissions.size > 1) "${item.submissions.size}" else ""
                     Attachments.addViews(h.attachPanel, item.submissions, onOpenSubmission)
                     restorePanel(h.attachPanel, id in openPanels)
                     h.attachButton.setOnClickListener { togglePanel(id, h.attachPanel) }

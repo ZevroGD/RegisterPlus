@@ -13,6 +13,8 @@ messages and timetable changes.
    you opened it with (Chrome, Files, …); allow it once, then tap **Install**.
 4. Updates work the same way: install a newer APK over the old one. Your login and settings
    are kept, because every build is signed with the same key.
+   (Version 1.8 is the first signed with the new release key: if an older version is installed,
+   uninstall it once first. After that, updates work as described.)
 
 The release text lists what changed in that version. The version shows at the top of
 **Settings → Developer menu → Status**.
@@ -117,6 +119,40 @@ Builds run on [GitHub Actions](https://github.com/ZevroGD/RegisterPlus/actions),
 
 The workflow file ([.github/workflows/build.yml](https://github.com/ZevroGD/RegisterPlus/blob/main/.github/workflows/build.yml)) is the one GitHub runs.
 
+## Release signing (one-time setup)
+
+Android only installs an update when it is signed with the same key as the installed app, so the
+releases are signed with a private key that must never be lost or shared. The key is kept in
+GitHub's secrets, not in this repository. Without the secrets, the workflow only makes a debug
+build for testing, and never publishes it.
+
+1. Create the key once, on any computer (or in a phone terminal; on Alpine first run
+   `apk add openjdk17-jre-headless`):
+
+   ```
+   keytool -genkeypair -v -keystore registerplus-release.jks -alias registerplus -keyalg RSA -keysize 4096 -validity 36500
+   ```
+
+   Choose a password and note it down. The questions about your name can be answered with anything.
+2. **Back up `registerplus-release.jks` and its password** somewhere safe (a cloud drive, a computer).
+   If either is lost, no update can ever be installed over the existing app again.
+3. Turn the file into text: `base64 -w0 registerplus-release.jks` and copy the output.
+4. On GitHub open **Settings → Secrets and variables → Actions → New repository secret** and add
+   four secrets:
+
+   | Name | Value |
+   |---|---|
+   | `KEYSTORE_BASE64` | the text from step 3 |
+   | `KEYSTORE_PASSWORD` | the password you chose |
+   | `KEY_ALIAS` | `registerplus` |
+   | `KEY_PASSWORD` | the same password (keytool uses one password for both) |
+
+5. Delete the `.jks` and base64 text from the places where you don't need them.
+
+A build signed with this key does **not** install over an older build signed with the earlier
+debug key: uninstall the old app once first (its settings are lost); after that, updates install
+over each other as before.
+
 ## Notes and limits
 
 - The Custom theme: Android themes can't take colours chosen while the app runs, so the app has 1,728
@@ -125,4 +161,4 @@ The workflow file ([.github/workflows/build.yml](https://github.com/ZevroGD/Regi
   snapping happens only inside the theme.
 - If the school changes its website or API, parts of the app can stop working until the
   requests are captured again.
-- It is a debug build, signed with the project's fixed key so that updates install over each other.
+- It is a release build (code and resources shrunk, so the APK is smaller), signed with the project's private release key so that updates install over each other.

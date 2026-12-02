@@ -54,7 +54,8 @@
             android:layout_marginStart="4dp"
             android:alpha="0.6"
             android:gravity="center"
-            android:text="▾"
+            android:drawableStart="@drawable/ic_expand_more"
+            android:drawableTint="?attr/colorOnSurface"
             android:textColor="?attr/colorOnSurface"
             android:textSize="12sp" />
 

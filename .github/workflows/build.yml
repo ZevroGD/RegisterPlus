@@ -45,25 +45,64 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build debug APK
+      # The release build is signed with a private key kept in GitHub's secrets (see the README).
+      # Without those secrets only a debug build is made: it is for testing and is never published.
+      - name: Check the signing secrets
+        id: sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The signing secrets are missing, so this is a debug build for testing only. Nothing will be published."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build release APK
+        if: steps.sign.outputs.signed == 'true'
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle assembleRelease -PciBuildNumber=${{ github.run_number }}
+
+      - name: Build debug APK (testing only)
+        if: steps.sign.outputs.signed != 'true'
         run: gradle assembleDebug -PciBuildNumber=${{ github.run_number }}
 
       - name: Name the APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk RegisterPlus-${{ steps.ver.outputs.version }}.apk
+        id: apk
+        run: |
+          v="${{ steps.ver.outputs.version }}"
+          if [ "${{ steps.sign.outputs.signed }}" = "true" ]; then
+            cp app/build/outputs/apk/release/app-release.apk "RegisterPlus-$v.apk"
+            echo "file=RegisterPlus-$v.apk" >> "$GITHUB_OUTPUT"
+            echo "name=RegisterPlus-$v" >> "$GITHUB_OUTPUT"
+          else
+            cp app/build/outputs/apk/debug/app-debug.apk "RegisterPlus-$v-debug.apk"
+            echo "file=RegisterPlus-$v-debug.apk" >> "$GITHUB_OUTPUT"
+            echo "name=RegisterPlus-$v-debug" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RegisterPlus-${{ steps.ver.outputs.version }}
-          path: RegisterPlus-${{ steps.ver.outputs.version }}.apk
+          name: ${{ steps.apk.outputs.name }}
+          path: ${{ steps.apk.outputs.file }}
 
       - name: Publish release
         # Release when started by hand with the box ticked, or when the commit message
-        # contains [release].
-        if: ${{ inputs.release || contains(github.event.head_commit.message, '[release]') }}
+        # contains [release]. Only a build signed with the release key is ever published.
+        if: ${{ steps.sign.outputs.signed == 'true' && (inputs.release || contains(github.event.head_commit.message, '[release]')) }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
           name: Register+ ${{ steps.ver.outputs.version }}
           body_path: RELEASE_NOTES.md
-          files: RegisterPlus-${{ steps.ver.outputs.version }}.apk
+          files: ${{ steps.apk.outputs.file }}
