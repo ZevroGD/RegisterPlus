@@ -1,5 +1,5 @@
 # INFO
-## THIS PROJECT WON'T BE FURTHER DEVELOPED. USE MY [OTHER REGISTER APP](https://github.com/ZevroGD/Register-DeGoogled)
+## THIS PROJECT WON'T BE FURTHER DEVELOPED. USE MY [OTHER REGISTER APP](https://github.com/ZevroGD/Register-DeGoogled) (FORK). 
 
 # Register+
 
