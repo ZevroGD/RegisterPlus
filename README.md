@@ -1,3 +1,6 @@
+# INFO
+## THIS PROJECT WON'T BE FURTHER DEVELOPED. USE MY [OTHER REGISTER APP](https://github.com/ZevroGD/Register-DeGoogled)
+
 # Register+
 
 An unofficial Android client for [Digitales Register](https://digitalesregister.it). It signs
